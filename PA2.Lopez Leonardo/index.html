@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto Integrador I - Red LAN Híbrida | SISE</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-contenedor">
+            <span class="nav-logo">SISE <span>| Red LAN Híbrida</span></span>
+            <ul class="nav-links">
+                <li><a href="#esquema">1. Esquema</a></li>
+                <li><a href="#inventario">2. Inventario</a></li>
+                <li><a href="#direccionamiento">3. Tabla IP</a></li>
+                <li><a href="#tipo-red">4. Tipo de Red</a></li>
+                <li><a href="#dificultades">5. Dificultades</a></li>
+                <li><a href="#interconexion">6. Equipos</a></li>
+                <li><a href="#glosario">7. Glosario</a></li>
+                <li><a href="#validacion">8. Validación</a></li>
+            </ul>
+            <button onclick="window.print()" class="btn-imprimir" title="Guardar como PDF o imprimir">
+                🖨️ Imprimir / PDF
+            </button>
+        </div>
+    </nav>
+
+    <header class="portada-cyber">
+        <div class="cyber-grid"></div>
+        <div class="contenedor cyber-contenido">
+            <div class="cyber-top-bar">
+                <span class="cyber-status"><span class="pulso-verde"></span> SISTEMA EN LÍNEA // RED SEGURA</span>
+                <span class="cyber-protocolo">SUBRED: 192.168.1.0/24 | WPA2/WPA3-AES</span>
+            </div>
+
+            <div class="institucion-cyber">
+                <span class="logo-sise-cyber">SISE<span class="flechas-cyber">&raquo;</span></span>
+                <p class="sub-institucion-cyber">INSTITUTO SUPERIOR TECNOLÓGICO</p>
+            </div>
+            
+            <div class="etiqueta-curso-cyber">
+                🛡️ CURSO: PROYECTO INTEGRADOR I &nbsp;|&nbsp; CICLO: II &nbsp;|&nbsp; PEA 2
+            </div>
+
+            <h1 class="titulo-cyber">
+                <span class="neon-cyan">IMPLEMENTACIÓN DE RED LAN HÍBRIDA</span> 
+                (CABLEADA Y WI-FI MESH) EN VIVIENDA MULTINIVEL
+            </h1>
+
+            <p class="subtitulo-cyber">
+                Arquitectura en estrella extendida, segmentación lógica sin Doble NAT y conectividad de alta disponibilidad.
+            </p>
+
+            <figure class="imagen-destacada-cyber">
+                <img src="img/portada.jpg" alt="Portada Proyecto Integrador I - SISE" class="zoomable">
+            </figure>
+
+            <div class="credencial-cyber">
+                <div class="credencial-header">
+                    <span>ID DE ENTREGA INDIVIDUAL</span>
+                    <span>LIMA, PERÚ - 2026</span>
+                </div>
+                <div class="credencial-body">
+                    <p><strong>👨‍💻 ESTUDIANTE:</strong> JHON LOPEZ LEONARDO</p>
+                    <p><strong>🎓 DOCENTE:</strong> ING. EDUARDO ANTONIO ANGELES ALDAVE</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="contenedor contenido-principal">
+
+        <section id="esquema" class="tarjeta">
+            <h2>1. Esquema de la infraestructura de red (Piso 1 y Piso 2)</h2>
+            <p>Para solucionar la caída de señal en las zonas alejadas, la topología ideal es una <strong>red híbrida (cableada + inalámbrica) en estrella extendida</strong>. El router principal se ubica en la sala del primer piso y sube un cable de red (Ethernet) hacia un punto de acceso o nodo Mesh en la sala de estudio del segundo piso.</p>
+            <figure class="figura-documento">
+                <img src="img/Esquema-red.jpg" alt="Esquema isométrico de la infraestructura de red Piso 1 y Piso 2" class="zoomable">
+                <figcaption>Figura 1: Distribución física y lógica de equipos en ambos niveles (Haz clic en la imagen para ampliar).</figcaption>
+            </figure>
+        </section>
+
+        <section id="inventario" class="tarjeta">
+            <h2>2. Inventario y cantidad de dispositivos finales</h2>
+            <p>En total, la vivienda cuenta con <strong>8 dispositivos finales</strong> que requieren conexión a la red (sin contar los equipos de interconexión):</p>
+            
+            <div class="resumen-cards">
+                <div class="mini-card">
+                    <span class="numero">5</span>
+                    <span class="etiqueta">Laptops</span>
+                </div>
+                <div class="mini-card">
+                    <span class="numero">2</span>
+                    <span class="etiqueta">Smart TVs</span>
+                </div>
+                <div class="mini-card">
+                    <span class="numero">1</span>
+                    <span class="etiqueta">Impresora en Red</span>
+                </div>
+                <div class="mini-card total">
+                    <span class="numero">8</span>
+                    <span class="etiqueta">Total Dispositivos</span>
+                </div>
+            </div>
+
+            <ul class="lista-destacada">
+                <li><strong>Laptops (5 unidades):</strong> 1 en la habitación del primer piso, 1 en la sala de estudio del segundo piso y 3 en las habitaciones del segundo piso (1 por cada habitación).</li>
+                <li><strong>Smart TVs (2 unidades):</strong> 1 en la sala del primer piso y 1 en una de las habitaciones del segundo piso.</li>
+                <li><strong>Impresora multifuncional en red (1 unidad):</strong> Ubicada en la sala del primer piso y compartida por todos los usuarios.</li>
+            </ul>
+        </section>
+
+        <section id="direccionamiento" class="tarjeta">
+            <h2>3. Tabla de direccionamiento IP</h2>
+            <p>Se utiliza una red privada de Clase C (<code>192.168.1.0/24</code>) con máscara de subred <code>255.255.255.0</code>. Se recomienda asignar <strong>IP estática</strong> a los equipos de red, televisores y a la impresora (para evitar que cambie su dirección y deje de imprimir), e <strong>IP dinámica (DHCP)</strong> a las laptops.</p>
+            
+            <div class="controles-tabla">
+                <input type="text" id="buscadorIP" placeholder="🔍 Buscar dispositivo, piso o IP (ej. Laptop, Piso 2, 192.168.1.11)...">
+                <div class="filtros-botones">
+                    <button class="btn-filtro activo" data-filtro="todos">Todos (10)</button>
+                    <button class="btn-filtro" data-filtro="estatica">IP Estática (5)</button>
+                    <button class="btn-filtro" data-filtro="dinamica">Dinámica DHCP (5)</button>
+                </div>
+            </div>
+
+            <div class="tabla-responsiva">
+                <table id="tablaIP">
+                    <thead>
+                        <tr>
+                            <th>Dispositivo</th>
+                            <th>Ubicación</th>
+                            <th>Tipo de conexión</th>
+                            <th>Dirección IP</th>
+                            <th>Máscara de subred</th>
+                            <th>Puerta de enlace</th>
+                            <th>Asignación</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr data-tipo="estatica">
+                            <td><strong>Router principal</strong></td>
+                            <td>Piso 1 - Sala</td>
+                            <td>Cable ISP</td>
+                            <td><code>192.168.1.1</code> <button class="btn-copiar" onclick="copiarIP('192.168.1.1', this)" title="Copiar IP">📋</button></td>
+                            <td><code>255.255.255.0</code></td>
+                            <td><code>192.168.1.1</code></td>
+                            <td><span class="badge estatica">Estática</span></td>
+                        </tr>
+                        <tr data-tipo="estatica">
+                            <td><strong>Access Point / Nodo 2</strong></td>
+                            <td>Piso 2 - Sala estudio</td>
+                            <td>Cable Cat 6</td>
+                            <td><code>192.168.1.2</code> <button class="btn-copiar" onclick="copiarIP('192.168.1.2', this)" title="Copiar IP">📋</button></td>
+                            <td><code>255.255.255.0</code></td>
+                            <td><code>192.168.1.1</code></td>
+                            <td><span class="badge estatica">Estática</span></td>
+                        </tr>
+                        <tr data-tipo="estatica">
+                            <td><strong>Smart TV 1</strong></td>
+                            <td>Piso 1 - Sala</td>
+                            <td>Cable Ethernet</td>
+                            <td><code>192.168.1.10</code> <button class="btn-copiar" onclick="copiarIP('192.168.1.10', this)" title="Copiar IP">📋</button></td>
+                            <td><code>255.255.255.0</code></td>
+                            <td><code>192.168.1.1</code></td>
+                            <td><span class="badge estatica">Estática</span></td>
+                        </tr>
+                        <tr data-tipo="estatica">
+                            <td><strong>Impresora compartida</strong></td>
+                            <td>Piso 1 - Sala</td>
+                            <td>Cable Ethernet / Wi-Fi</td>
+                            <td><code>192.168.1.11</code> <button class="btn-copiar" onclick="copiarIP('192.168.1.11', this)" title="Copiar IP">📋</button></td>
+                            <td><code>255.255.255.0</code></td>
+                            <td><code>192.168.1.1</code></td>
+                            <td><span class="badge estatica">Estática</span></td>
+                        </tr>
+                        <tr data-tipo="dinamica">
+                            <td><strong>Laptop 1</strong></td>
+                            <td>Piso 1 - Habitación</td>
+                            <td>Wi-Fi (5 GHz)</td>
