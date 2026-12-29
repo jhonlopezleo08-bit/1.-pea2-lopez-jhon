@@ -1,0 +1,5 @@
+Coloca tus 4 imagenes aqui con estos nombres exactos:
+1. portada.jpg
+2. Esquema-red.jpg
+3. Dispositivos-pasos.jpg
+4. Resumen-proyecto.jpg
